@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Wedding Invitation</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, black, #3b2a1a);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    padding: 50px;
+}
+
+h1 {
+    color: gold;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    width: 300px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* Button */
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    background: gold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+}
+
+/* Envelope */
+.envelope {
+    width: 260px;
+    height: 160px;
+    background: gold;
+    margin: 120px auto;
+    position: relative;
+    cursor: pointer;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #d4af37;
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    transition: 1s;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* ⭐ HORIZONTAL INVITE BOX */
+.invite-box {
+    display: none;
+    background: linear-gradient(135deg, #fff8dc, #f5deb3);
+    color: black;
+    padding: 20px;
+    width: 520px;
+    margin: auto;
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.invite-box div {
+    text-align: left;
+}
+
+/* Story */
+.story-box {
+    background: #111;
+    padding: 20px;
+    width: 300px;
+    margin: 100px auto;
+    border-radius: 15px;
+}
+
+/* Form */
+.form-box {
+    background: #222;
+    padding: 20px;
+    width: 280px;
+    margin: 100px auto;
+    border-radius: 10px;
+}
+
+input, select {
+    width: 90%;
+    padding: 8px;
+    margin: 10px;
+}
+
+/* Ticket */
+.ticket {
+    display: none;
+    background: white;
+    color: black;
+    padding: 20px;
+    width: 280px;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* 🌸 Floating Flowers */
+.flower {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 12px;
+    background: pink;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Ridwan ❤️ Joel</h1>
+    <p>Wedding Invitation</p>
+</div>
+
+<div class="card">
+    <p>📅 30 May 2026</p>
+    <p>📍 Neeraj's House, Changankulangara, Ochira</p>
+
+    <button onclick="openInvite()">Open Invitation</button>
+    <button onclick="openStory()">Love Story</button>
+</div>
+
+<!-- INVITE -->
+<div class="modal" id="inviteModal">
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="flap"></div>
+    </div>
+
+    <div class="invite-box" id="inviteBox">
+
+        <!-- LEFT -->
+        <div>
+            <h3>💌 You Are Invited</h3>
+            <h2>Ridwan ❤️ Joel</h2>
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+            <p><b>Date:</b> 30 May 2026</p>
+            <p><b>Venue:</b> Neeraj's House</p>
+            <p>Changankulangara, Ochira</p>
+
+            <button onclick="openForm()">Register</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- STORY -->
+<div class="modal" id="storyModal">
+    <div class="story-box">
+        <h3>Our Love Story ❤️</h3>
+        <p>Ridwan was a handsome gangster in college.</p>
+        <p>That was the first time Joel saw him and fell for him.</p>
+        <p>Joel loved the way Ridwan walked, laughed, everything.</p>
+        <p>After one year together, they are now getting married forever 💍</p>
+        <button onclick="closeStory()">Close</button>
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="modal" id="formModal">
+    <div class="form-box">
+        <h3>Register</h3>
+        <form onsubmit="generateTicket(event)">
+            <input type="text" id="name" placeholder="Name" required>
+
+            <select id="relation" required>
+                <option value="">Relation</option>
+                <option>Friend</option>
+                <option>Family</option>
+                <option>Mate</option>
+                <option>Colleague</option>
+            </select>
+
+            <button type="submit">Get Ticket</button>
+        </form>
+    </div>
+</div>
+
+<!-- TICKET -->
+<div class="ticket" id="ticket">
+    <h3>🎟️ Wedding Pass</h3>
+    <p id="tName"></p>
+    <p id="tRelation"></p>
+    <p>Ridwan ❤️ Joel</p>
+</div>
+
+<script>
+// Invite
+function openInvite() {
+    document.getElementById("inviteModal").style.display = "block";
+}
+
+// Envelope open
+function openEnvelope(el) {
+    el.classList.add("open");
+    setTimeout(() => {
+        document.getElementById("inviteBox").style.display = "flex";
+    }, 800);
+}
+
+// Story
+function openStory() {
+    document.getElementById("storyModal").style.display = "block";
+}
+
+function closeStory() {
+    document.getElementById("storyModal").style.display = "none";
+}
+
+// Form
+function openForm() {
+    document.getElementById("inviteModal").style.display = "none";
+    document.getElementById("formModal").style.display = "block";
+}
+
+// Ticket
+function generateTicket(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let relation = document.getElementById("relation").value;
+
+    document.getElementById("tName").innerText = "Name: " + name;
+    document.getElementById("tRelation").innerText = "Relation: " + relation;
+
+    document.getElementById("ticket").style.display = "block";
+    document.getElementById("formModal").style.display = "none";
+}
+
+// 🌸 Flowers
+setInterval(() => {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 8000);
+}, 300);
+</script>
+
+</body>
+</html>
